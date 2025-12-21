@@ -1,23 +1,30 @@
 import { AttributeButton } from "@/components/Attribute";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { Attribute } from "@/types/Attribute";
 
 import { 
   ChevronRight, 
   GripVertical, 
 } from "lucide-react";
+import type { HTMLAttributes } from "react";
 import { useNavigate } from "react-router-dom";
 
-interface Props {
+interface Props extends HTMLAttributes<HTMLDivElement> {
   attributes: Attribute[]
 }
 
-export default function AttributesCard({attributes}: Props) {
+export default function AttributesCard({attributes, className}: Props) {
   const navigate = useNavigate();
   
   return (
-    <Card className="min-w-100">
+    <Card 
+      className={cn(
+        "w-full bg-indigo-400/10 border-indigo-200/10 shadow-[0_0_25px_rgba(124,134,251,0.25)]", 
+        className
+      )}
+    >
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <p>Attributes</p>

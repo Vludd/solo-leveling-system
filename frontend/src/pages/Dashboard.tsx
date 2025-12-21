@@ -1,34 +1,22 @@
 import AttributesCard from "@/components/dashboard/Stats/AttributesCard";
-import type { Attribute } from "@/types/Attribute";
-
-import { 
-  Dna,
-  Dumbbell, 
-  Gauge, 
-  HeartHandshake, 
-  MessagesSquare, 
-  Paintbrush 
-} from "lucide-react";
-
-const maxAttributeLevel: number = 100;
-const userAttributes: Attribute[] = [
-  { id: crypto.randomUUID(), title: "Intelligence", description: "Intelligence", xp: 76, maxLevel: maxAttributeLevel, icon: Dna },
-  { id: crypto.randomUUID(), title: "Strength", description: "", xp: 321, maxLevel: maxAttributeLevel, icon: Dumbbell },
-  { id: crypto.randomUUID(), title: "Creativity", description: "Creativity", xp: 331, maxLevel: maxAttributeLevel, icon: Paintbrush },
-  { id: crypto.randomUUID(), title: "Communication", description: "", xp: 444, maxLevel: maxAttributeLevel, icon: MessagesSquare },
-  { id: crypto.randomUUID(), title: "Discipline", description: "Discipline", xp: 9990, maxLevel: maxAttributeLevel, icon: Gauge },
-  { id: crypto.randomUUID(), title: "Empathy", description: "Empathy", xp: 10000, maxLevel: maxAttributeLevel, icon: HeartHandshake },
-];
+import { ModeToggle } from "@/components/theme/mode-toggle";
+import { UserActivity } from "@/components/usercard/UserActivity";
+import { UserCard } from "@/components/usercard/UserCard";
+import { userAttributes } from "@/data/userData";
 
 export default function Dashboard() {
 
   return(
     <div>
-      <h2 className="text-2xl font-bold mb-4">Dashboard</h2>
-      
-      <div className="flex flex-wrap gap-2">
-        <AttributesCard attributes={userAttributes} />
-      </div>
+      <header className="flex justify-between">
+        <h2 className="text-2xl font-bold mb-4">Dashboard</h2>
+        <ModeToggle />
+      </header>
+      <main className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <UserCard className="col-span-1"/>
+        <UserActivity className="col-span-1 md:col-span-1 xl:col-span-3"/>
+        <AttributesCard attributes={userAttributes} className="col-span-1 md:col-span-1 xl:col-span-2" />
+      </main>
     </div>
   )
 }

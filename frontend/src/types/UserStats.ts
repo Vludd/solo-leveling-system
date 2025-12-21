@@ -2,7 +2,7 @@ import type { Bonus } from "./Bonus"
 import type { Attribute } from "./Attribute"
 
 export type Rank = "E" | "D" | "C" | "B" | "A" | "S" | "SS"
-export type Class = "Assassin" | "General"
+export type Class = "Void Caster" | "Demon" | "Hacker" | "Monster" | "King" | "Undead"
 
 export interface UserStats {
   rank: Rank
