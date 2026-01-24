@@ -2,14 +2,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import init_db
 from app.routes import api_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # --- startup ---
-    await init_db()
     yield
     # --- shutdown ---
 

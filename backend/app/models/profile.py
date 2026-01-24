@@ -18,10 +18,8 @@ from app.database.mixins import BaseMixin, TimestampedMixin
 
 FK_users_id = "users.id"
 
-class Profile(Base):
+class Profile(Base, BaseMixin, TimestampedMixin):
     __tablename__ = "profiles"
-    
-    id = BaseMixin.id
     
     user_id: Mapped[int] = mapped_column(
         Integer, ForeignKey(FK_users_id, ondelete="CASCADE"), 
@@ -38,9 +36,6 @@ class Profile(Base):
         TEXT,
         nullable=True
     )
-    
-    created_at = TimestampedMixin.created_at
-    updated_at = TimestampedMixin.updated_at
     
     user: Mapped["User"] = relationship(
         back_populates="profile",

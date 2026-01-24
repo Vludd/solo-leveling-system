@@ -11,11 +11,8 @@ from app.database.mixins import BaseMixin, PublicIDMixin, TimestampedMixin
 from app.database import Base
 
 
-class User(Base):
+class User(Base, BaseMixin, PublicIDMixin, TimestampedMixin):
     __tablename__ = "users"
-    
-    id = BaseMixin.id
-    public_id = PublicIDMixin.public_id
     
     username: Mapped[str] = mapped_column(
         VARCHAR(255),
@@ -34,9 +31,6 @@ class User(Base):
         TEXT,
         nullable=False,
     )
-    
-    created_at = TimestampedMixin.created_at
-    updated_at = TimestampedMixin.updated_at
     
     profile: Mapped["Profile"] = relationship(
         back_populates="user",
