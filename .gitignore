@@ -7,6 +7,30 @@ desktop.ini
 *.log
 
 # -------------------------
+# Python
+# -------------------------
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.pyd
+
+**/*.sqlite3
+**/*.egg-info/
+**/dist/
+**/build/
+**/pip-wheel-metadata/
+
+# -------------------------
+# Virtual environments
+# -------------------------
+**/*.env
+**/env/
+**/venv/
+**/ENV/
+**/.venv/
+!**/*.env.example
+
+# -------------------------
 # Node / React / Vite
 # -------------------------
 **/node_modules/
