@@ -3,13 +3,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from app.models import User
 
-from uuid import uuid4
-from uuid import UUID as PyUUID
-
-from datetime import datetime, timezone
-
-from sqlalchemy import ForeignKey, Integer, DateTime, String, VARCHAR, TEXT
-from sqlalchemy import UUID as PGUUID
+from sqlalchemy import ForeignKey, Integer, VARCHAR, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -33,7 +27,7 @@ class Profile(Base, BaseMixin, TimestampedMixin):
     )
     
     avatar_url: Mapped[str | None] = mapped_column(
-        TEXT,
+        Text,
         nullable=True
     )
     

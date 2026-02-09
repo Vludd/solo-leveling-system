@@ -8,8 +8,10 @@ from app.routes import api_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # --- startup ---
+    # >
     yield
     # --- shutdown ---
+    # >
 
 app = FastAPI(
     lifespan=lifespan,

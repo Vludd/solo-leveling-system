@@ -1,8 +1,12 @@
+from typing import List, TYPE_CHECKING
 from sqlalchemy import Integer, VARCHAR
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 from app.database.mixins import BaseMixin
+
+if TYPE_CHECKING:
+    from app.models import Quest
 
 
 class Skill(Base, BaseMixin):
@@ -24,4 +28,10 @@ class Skill(Base, BaseMixin):
         Integer,
         nullable=False,
         default=100
+    )
+    
+    quests: Mapped[List["Quest"]] = relationship(
+        "Quest",
+        back_populates="skill",
+        cascade="all, delete-orphan"
     )

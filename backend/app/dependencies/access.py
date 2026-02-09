@@ -28,7 +28,7 @@ async def get_current_user(
     except JWTError:
         raise credentials_exception
 
-    user = await user_repo.read_by_uuid(UUID(user_id))
+    user = await user_repo.read_by_public_id(UUID(user_id))
     if not user:
         raise credentials_exception
     

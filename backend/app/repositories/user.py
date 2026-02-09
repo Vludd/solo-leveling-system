@@ -25,7 +25,7 @@ class UserRepository(BaseRepository[MUser]):
         
         return user
 
-    async def read_by_uuid(self, uuid: UUID) -> MUser | None:
+    async def read_by_public_id(self, uuid: UUID) -> MUser | None:
         stmt = select(self.model).where(self.model.public_id == uuid)
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
