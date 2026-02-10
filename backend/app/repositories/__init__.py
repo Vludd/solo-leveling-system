@@ -4,6 +4,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Mapped
 from datetime import datetime
 
+from app.core.exceptions import CreateError, NotFoundError, UpdateError
+
 
 class RepositoryModel(Protocol):
     id: Mapped[int]
@@ -23,15 +25,20 @@ class BaseRepository(Generic[T]):
         try:
             await self.session.commit()
             await self.session.refresh(instance)
-        except Exception:
+        except Exception as e:
             await self.session.rollback()
-            raise
+            raise CreateError() from e
         return instance
         
     async def read(self, id) -> T | None:
         stmt = select(self.model).where(self.model.id == id)
         result = await self.session.execute(stmt)
-        return result.scalar_one_or_none()
+        
+        instance = result.scalar_one_or_none()
+        if not instance:
+            raise NotFoundError()
+        
+        return instance
     
     async def read_all(self, reverse: bool = False):
         stmt = select(self.model).order_by(
@@ -43,9 +50,10 @@ class BaseRepository(Generic[T]):
     async def update(self, id: int, data: dict) -> T | None:
         stmt = select(self.model).where(self.model.id == id)
         result = await self.session.execute(stmt)
+        
         instance = result.scalar_one_or_none()
         if not instance:
-            return None
+            raise NotFoundError()
 
         for field, value in data.items():
             if hasattr(instance, field):
@@ -55,9 +63,10 @@ class BaseRepository(Generic[T]):
         try:
             await self.session.commit()
             await self.session.refresh(instance)
-        except Exception:
+        except Exception as e:
             await self.session.rollback()
-            raise
+            raise UpdateError() from e
+        
         return instance
         
     async def soft_delete(self, id):

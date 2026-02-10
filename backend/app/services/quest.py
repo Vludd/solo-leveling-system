@@ -1,7 +1,13 @@
 from uuid import UUID
+
 from fastapi import HTTPException
+
+from app.core.exceptions import CreateError, DeleteError, NotFoundError, UpdateError
 from app.dependencies.repositories import QuestRepositoryDep
-from app.schemas.quest import QuestCreate as SQuestCreate
+from app.schemas.quest import (
+    QuestCreate as SQuestCreate,
+    QuestUpdate as SQuestUpdate
+)
 
 from app.models import User as MUser
 
@@ -12,20 +18,14 @@ class QuestService:
 
     async def read_by_public_id(self, current_user: MUser, public_id: UUID):
         user_id = current_user.id
-        
-        quest = await self.repo.read_by_public_id(public_id)
-        
-        if not quest:
+        try:
+            quest = await self.repo.read_by_public_id(user_id, public_id)
+            return quest
+        except NotFoundError:
             raise HTTPException(status_code=404, detail="Quest is not found!")
-            
-        if quest.user_id != user_id:
-            raise HTTPException(status_code=403, detail="The user does not have access to this quest!")
-            
-        return quest
 
     async def read_all(self, current_user: MUser, reverse: bool = False):
         user_id = current_user.id
-        
         quests = await self.repo.read_all_by_user_id(user_id, reverse)
         return quests
     
@@ -35,8 +35,34 @@ class QuestService:
         quest_data = data.model_dump()
         quest_data["user_id"] = user_id
         
-        created_quest = await self.repo.create(quest_data)
-        if not created_quest:
+        try:
+            created_quest = await self.repo.create(quest_data)
+            return created_quest
+        except NotFoundError:
+            raise HTTPException(status_code=404, detail="Quest is not found!")
+        except CreateError:
             raise HTTPException(status_code=500, detail="Quest is not created!")
+            
+    async def update(self, current_user: MUser, public_id: UUID, data: SQuestUpdate):
+        user_id = current_user.id
+        try:
+            updated_quest = await self.repo.update_by_public_id(
+                user_id, 
+                public_id, 
+                data.model_dump(exclude_unset=True)
+            )
+            
+            return updated_quest
+        except NotFoundError:
+            raise HTTPException(status_code=404, detail="Quest is not found!")
+        except UpdateError:
+            raise HTTPException(status_code=500, detail="Quest is not updated!")
         
-        return created_quest
+    async def delete(self, current_user: MUser, public_id: UUID):
+        user_id = current_user.id
+        try:
+            await self.repo.hard_delete_by_public_id(user_id, public_id)
+        except NotFoundError:
+            raise HTTPException(status_code=404, detail="Quest is not found!")
+        except DeleteError:
+            raise HTTPException(status_code=500, detail="Quest is not deleted!")

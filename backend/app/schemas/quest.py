@@ -12,8 +12,15 @@ class QuestCreate(BaseConfig):
     skill_id: int = Field(..., examples=[1])
     title: str = Field(..., examples=["Example quest"])
     description: str = Field(..., examples=["Example quest description"])
-    type: Optional[QuestType] = Field(examples=[QuestType.daily])
+    type: Optional[QuestType] = Field(examples=[QuestType.daily], )
     difficulty: Optional[QuestDifficulty] = Field(examples=[QuestDifficulty.easy])
+
+class QuestUpdate(BaseConfig):
+    skill_id: Optional[int] = None
+    title: Optional[str] = None
+    description: Optional[str] = None
+    type: Optional[QuestType] = None
+    difficulty: Optional[QuestDifficulty] = None
 
 class QuestRead(BaseConfig):
     public_id: UUID

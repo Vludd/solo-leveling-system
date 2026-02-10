@@ -14,6 +14,7 @@ async def lifespan(app: FastAPI):
     # >
 
 app = FastAPI(
+    title="Solo Leveling System API",
     lifespan=lifespan,
     version="0.1.0"
 )
